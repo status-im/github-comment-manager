@@ -68,6 +68,9 @@ const genQRCodeUrl = (data) => {
   )
 }
 
+/* public log if uploaded, Jenkins console otherwise */
+const logUrl = (build) => build.log_url || `${build.url}consoleText`
+
 
 export default {
   commitChanged,
@@ -76,4 +79,5 @@ export default {
   fileIcon,
   shortenDuration,
   genQRCodeUrl,
+  logUrl,
 }
