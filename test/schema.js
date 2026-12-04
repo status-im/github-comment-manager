@@ -77,4 +77,32 @@ describe('Schema', () => {
       )
     })
   })
+
+  describe('log_url', () => {
+    it('has to be a URL', () => {
+      build.log_url = 'https://example-logs.hel1.your-objectstorage.com/build.txt'
+      let rval = schema.validate(build)
+      expect(rval.value).to.eql(build)
+    })
+
+    it('can be a null', () => {
+      build.log_url = null
+      let rval = schema.validate(build)
+      expect(rval.value).to.eql(build)
+    })
+
+    it('can be omitted', () => {
+      delete build.log_url
+      let rval = schema.validate(build)
+      expect(rval.value).to.eql(build)
+    })
+
+    it('can\'t be a number', () => {
+      build.log_url = 1
+      let rval = schema.validate(build)
+      expect(rval.error.message).to.eq(
+        '"log_url" must be a string'
+      )
+    })
+  })
 })

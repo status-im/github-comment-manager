@@ -11,9 +11,9 @@
   "dependencies": {
     "@octokit/rest": "^22.0.1",
     "await-lock": "^3.0.0",
-    "handlebars": "^4.7.8",
-    "joi": "^17.13.2",
-    "koa": "^3.1.1",
+    "handlebars": "^4.7.10",
+    "joi": "^17.13.9",
+    "koa": "^3.3.0",
     "koa-bodyparser": "^4.4.1",
     "koa-joi-router": "^8.0.0",
     "koa-json": "^2.0.2",

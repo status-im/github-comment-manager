@@ -9,6 +9,7 @@ const schema = Joi.object().keys({
   duration: Joi.string().max(20).required(),
   url: Joi.string().uri().required(),
   pkg_url: Joi.string().uri().allow(null),
+  log_url: Joi.string().uri().allow(null),
 })
 
 export default schema
