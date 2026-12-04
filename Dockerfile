@@ -6,8 +6,8 @@ LABEL source="https://github.com/status-im/github-comment-manager" \
 
 WORKDIR /app
 
-COPY package.json ./
-RUN yarn install --production
+COPY package.json yarn.lock ./
+RUN yarn install --production --frozen-lockfile
 
 COPY src/ ./
 
